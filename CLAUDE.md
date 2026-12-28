@@ -36,7 +36,9 @@ Adding a page means creating the three files, and updating `Navbar.astro`: the d
 
 ### Contact form
 
-Each `contact/index.astro` handles its own POST in the page frontmatter, which relies on `output: 'server'`. It calls `sendContactEmail` in `src/lib/contact.ts` (Resend) and redirects to that locale's `contact/success` or `contact/error`. Mail goes to `TO_EMAIL`, falling back to `FROM_EMAIL`. To test without sending real mail, set `RESEND_BASE_URL` to a local mock server.
+Each `contact/index.astro` handles its own POST in the page frontmatter, which relies on `output: 'server'`. It calls `sendContactEmail` in `src/lib/contact.ts` (Resend) and redirects to that locale's `contact/success` or `contact/error`. Mail goes to `TO_EMAIL`, falling back to `FROM_EMAIL`. Before sending, it rejects likely bots using the fields from `SpamProtection.astro`: a hidden field, a minimum fill time, and Cloudflare Turnstile. Turnstile is skipped unless both `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` are set.
+
+To test without sending real mail, set `RESEND_BASE_URL` to a local mock server.
 
 ### Styling
 

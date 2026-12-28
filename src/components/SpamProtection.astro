@@ -1,0 +1,55 @@
+---
+// Bot checks for the contact forms; verified in src/lib/contact.ts
+import { TURNSTILE_SITE_KEY } from 'astro:env/server';
+
+interface Props {
+  lang: 'en' | 'es' | 'fr';
+}
+
+const { lang } = Astro.props;
+---
+
+<div class='absolute -left-[9999px]' aria-hidden='true'>
+  <label>
+    Leave this field empty
+    <input type='text' name='contact_reference' tabindex='-1' autocomplete='off' />
+  </label>
+</div>
+<input type='hidden' name='rendered_at' value={Date.now()} />
+{
+  TURNSTILE_SITE_KEY && (
+    <div data-turnstile data-sitekey={TURNSTILE_SITE_KEY} data-lang={lang} />
+  )
+}
+
+<script>
+  const SCRIPT_URL =
+    'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+
+  let loading: Promise<void> | undefined;
+
+  const loadTurnstile = () =>
+    (loading ??= new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = SCRIPT_URL;
+      script.onload = () => resolve();
+      script.onerror = () => {
+        loading = undefined;
+        reject(new Error('Turnstile failed to load'));
+      };
+      document.head.append(script);
+    }));
+
+  // Runs on first load and after every ClientRouter navigation
+  document.addEventListener('astro:page-load', async () => {
+    const container = document.querySelector<HTMLElement>('[data-turnstile]');
+    if (!container) return;
+    await loadTurnstile();
+    if (!container.isConnected || container.childElementCount > 0) return;
+    (window as any).turnstile.render(container, {
+      sitekey: container.dataset.sitekey,
+      language: container.dataset.lang,
+      theme: 'dark',
+    });
+  });
+</script>

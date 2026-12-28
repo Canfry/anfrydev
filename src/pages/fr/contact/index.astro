@@ -1,5 +1,6 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
+import SpamProtection from '../../../components/SpamProtection.astro';
 import { sendContactEmail } from '../../../lib/contact';
 
 if (Astro.request.method === 'POST') {
@@ -54,6 +55,7 @@ if (Astro.request.method === 'POST') {
               class='mt-1 block w-full rounded-xs bg-zinc-950/80 border-transparent outline-[#07b6D5] py-2 px-3'
             ></textarea>
           </label>
+          <SpamProtection lang='fr' />
           <div class='w-full flex justify-start'>
             <button
               type='submit'

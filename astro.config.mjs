@@ -44,6 +44,12 @@ export default defineConfig({
       RESEND_API_KEY: secret(),
       FROM_EMAIL: secret(),
       TO_EMAIL: secret(),
+      TURNSTILE_SITE_KEY: envField.string({
+        context: 'server',
+        access: 'public',
+        optional: true,
+      }),
+      TURNSTILE_SECRET_KEY: secret(),
     },
   },
   i18n: {
