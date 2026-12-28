@@ -1,0 +1,18 @@
+@import url('https://fonts.googleapis.com/css2?family=Titillium+Web:wght@200;300;400;600;700&display=swap');
+@import 'tailwindcss';
+@plugin 'daisyui';
+
+@theme {
+  --aspect-thumbnail: 1.3;
+}
+
+@layer base {
+  body {
+    font-family: 'Titillium Web', sans-serif;
+  }
+
+  /* Tailwind 4 dropped the pointer cursor on buttons */
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}

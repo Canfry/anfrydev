@@ -1,5 +1,5 @@
 ---
-import { Icon } from 'astro-icon';
+import { Icon } from 'astro-icon/components';
 import Layout from '../../layouts/Layout.astro';
 ---
 
@@ -41,23 +41,22 @@ import Layout from '../../layouts/Layout.astro';
     </p>
     <h1 class='text-4xl text-[#94849b] mb-4 font-bold underline'>Skills</h1>
     <div class='flex items-center gap-x-8 gap-y-10 flex-wrap mt-2'>
-      <Icon pack='vscode-icons' name='file-type-html' class='w-20 h-20' />
-      <Icon pack='vscode-icons' name='file-type-css' class='w-20 h-20' />
-      <Icon pack='logos' name='javascript' class='w-16 h-16' />
-      <Icon pack='logos' name='python' class='w-16 h-16' />
-      <Icon pack='vscode-icons' name='file-type-typescript' class='w-20 h-20' />
-      <Icon pack='vscode-icons' name='file-type-reactjs' class='w-20 h-20' />
-      <Icon pack='vscode-icons' name='file-type-astro' class='w-20 h-20' />
+      <Icon name='vscode-icons:file-type-html' class='w-20 h-20' />
+      <Icon name='vscode-icons:file-type-css' class='w-20 h-20' />
+      <Icon name='logos:javascript' class='w-16 h-16' />
+      <Icon name='logos:python' class='w-16 h-16' />
+      <Icon name='vscode-icons:file-type-typescript' class='w-20 h-20' />
+      <Icon name='logos:react' class='w-20 h-20' />
+      <Icon name='vscode-icons:file-type-astro' class='w-20 h-20' />
       <Icon
-        pack='teenyicons'
-        name='nodejs-outline'
+        name='teenyicons:nodejs-outline'
         class='w-20 h-20 text-green-500'
       />
-      <Icon pack='logos' name='postgresql' class='w-20 h-20' />
-      <Icon pack='logos' name='tailwindcss-icon' class='w-20 h-20' />
-      <Icon pack='logos' name='bootstrap' class='w-20 h-20' />
-      <Icon pack='simple-icons' name='git' class='w-20 h-20 text-orange-600' />
-      <Icon pack='ri' name='github-fill' class='w-20 h-20 text-[#6e5494]' />
+      <Icon name='logos:postgresql' class='w-20 h-20' />
+      <Icon name='logos:tailwindcss-icon' class='w-20 h-20' />
+      <Icon name='logos:bootstrap' class='w-20 h-20' />
+      <Icon name='simple-icons:git' class='w-20 h-20 text-orange-600' />
+      <Icon name='ri:github-fill' class='w-20 h-20 text-[#6e5494]' />
     </div>
   </div>
 </Layout>
